@@ -1,0 +1,80 @@
+/* The overlay lives in the browser's top layer, outside the scrolling chat. */
+.composerbar .icon.voice-enter{height:36px;width:36px;flex:none;color:var(--ink);border-radius:50%}
+.composerbar .icon.voice-enter:hover:enabled{background:var(--over)}
+html:has(.voice-window[open]){overflow:hidden}
+dialog.voice-window{position:fixed;inset:0;margin:0;border:0;padding:0;border-radius:0;box-shadow:none;
+ width:100vw;max-width:none;height:100dvh;max-height:none;overflow:auto;color:var(--ink);background:var(--base)}
+dialog.voice-window:not([open]){display:none}
+.voice-window::backdrop{background:var(--base)}
+.vm-shell{display:grid;grid-template-rows:auto 1fr auto;min-height:100%;box-sizing:border-box;
+ padding:clamp(14px,2.3vh,30px) clamp(18px,3vw,44px) max(25px,env(safe-area-inset-bottom));animation:vm-open .28s ease-out}
+.vm-head,.vm-head>div,.vm-footer,.vm-buttons,.vm-footer button,.vm-close,.vm-stage,.vm-progress{display:flex;align-items:center}
+.voice-window .vm-head{justify-content:space-between;width:100%;height:auto;background:none;border:none;padding:0;margin:0;position:static}
+.vm-head>div{font-size:19px;letter-spacing:-.65px;gap:9px;font-weight:650}
+.vm-head>div span{color:var(--muted);display:inline-block;font-size:14px;letter-spacing:-.2px;font-weight:400;padding-left:13px;margin-left:5px;border-left:1px solid var(--ctrl)}
+.voice-window .vm-close{color:var(--ink);background:var(--wash);width:43px;height:43px;border-radius:50%;justify-content:center}
+.vm-stage{flex-direction:column;justify-content:center;padding:16px 0 0;gap:clamp(30px,6vh,66px)}
+.vm-orb{--size:clamp(140px,min(35dvh,56vw),343px);position:relative;isolation:isolate;border-radius:50%;
+ width:var(--size);height:var(--size);flex:none;outline-offset:10px;transition:transform .16s ease-out,filter .55s;
+ padding:0;border:0;background:none}
+.vm-visual{position:absolute;inset:0;border-radius:50%;pointer-events:none;transition:transform .16s ease-out;
+ transform:scale(calc(1 + var(--energy,0) * .095))}
+.voice-window .vm-orb:disabled{opacity:1;cursor:default}
+.vm-orb::before{content:"";position:absolute;inset:3%;border-radius:50%;box-shadow:0 15px 64px #5196fc40;transition:opacity .3s}
+.vm-core{position:absolute;inset:0;border-radius:50%;overflow:hidden;isolation:isolate;transform:translateZ(0);
+ background:radial-gradient(ellipse at 35% 17%,#fbffff 4%,#d9f3ff 31%,#83d7ff 48%,#4e9df7 77%,#4059d6);
+ animation:vm-breathe 4s infinite ease-in-out;transition:filter .5s,box-shadow .5s}
+.vm-core::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 4px 13px #f4ffff73,inset -4px -11px 20px #2055b91f;
+ background:radial-gradient(ellipse at 24% 17%,#ffffffb3,transparent 39%),linear-gradient(172deg,transparent 74%,#e5f6ff40);z-index:4}
+.vm-core i{position:absolute;display:block;width:173%;height:155%;left:-33%;top:42%;border-radius:41% 56% 40% 58%;
+ background:radial-gradient(ellipse at 66% 3%,#baeaff 7%,#449df9 36%,#185ceb 78%);filter:blur(3px);
+ animation:vm-wave 10s linear infinite;transform-origin:50% 48%}
+.vm-core i:nth-child(2){left:-48%;top:51%;background:linear-gradient(156deg,#407dfe,#a8efff 41%,#bfafff 86%);
+ opacity:.84;animation:vm-wave 7s linear infinite reverse;border-radius:49% 39% 55% 42%;filter:blur(5px)}
+.vm-core i:nth-child(3){left:-26%;top:63%;opacity:.93;background:linear-gradient(45deg,#74daff 9%,#3268ed 35%,#9d76f4 67%,#dfebff);
+ animation-duration:13s;border-radius:44% 58% 52% 45%;filter:blur(7px)}
+.voice-window:is([data-phase=think],[data-phase=install]) .vm-core{filter:hue-rotate(32deg);animation:vm-think 1.95s ease-in-out infinite}
+.voice-window:is([data-phase=think],[data-phase=install]) .vm-core i{animation-duration:3.2s}
+.voice-window[data-phase=speak] .vm-core{animation:vm-speak 1.15s ease-in-out infinite;filter:hue-rotate(-14deg)}
+.voice-window[data-phase=speak] .vm-core i{animation-duration:3.7s}
+.voice-window:is([data-phase=paused],[data-phase=error]) .vm-orb{filter:grayscale(.92);transform:scale(.89)}
+.voice-window:is([data-phase=paused],[data-phase=error]) .vm-core,
+.voice-window:is([data-phase=paused],[data-phase=error]) .vm-core i{animation-play-state:paused}
+.vm-copy{min-height:clamp(130px,21dvh,210px);width:min(620px,91vw);text-align:center;overflow-wrap:anywhere}
+.voice-window .vm-copy h2{font-size:clamp(22px,3.4vh,31px);font-weight:550;letter-spacing:-.85px;line-height:1.25;margin:0 0 12px}
+.vm-copy p{font-size:16px;font-weight:400;max-width:440px;line-height:1.55;color:var(--muted);margin:7px auto;white-space:normal}
+.vm-copy .vm-said,.vm-copy .vm-reply{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.vm-copy .vm-said{-webkit-line-clamp:2;margin-bottom:4px}
+.vm-copy .vm-reply{-webkit-line-clamp:4;color:var(--ink);font-size:18px;line-height:1.48;max-width:560px}
+.vm-copy .vm-hint{font-size:14px;color:var(--muted)}
+.vm-progress{gap:12px;justify-content:center;color:var(--muted);font-size:14px}
+.vm-progress progress{width:min(48vw,270px);height:7px;accent-color:var(--blue)}
+.vm-footer{flex-direction:column;gap:17px;text-align:center;padding:8px 0 max(6px,1vh)}
+.vm-footer small{font-size:12px;color:var(--muted);font-weight:400}
+.vm-buttons{gap:12px;justify-content:center;flex-wrap:wrap}
+.vm-footer button{padding:0 22px;min-height:54px;justify-content:center;gap:9px;font-size:15px;font-weight:550;letter-spacing:-.16px;
+ background:var(--wash);color:var(--ink);border-radius:999px;transition:background .2s,transform .2s,color .2s}
+.vm-footer .vm-mic{width:54px;padding:0}
+.vm-footer .vm-mic.off{background:#ff69751c;color:var(--red)}
+.vm-close:hover,.vm-footer button:hover:enabled{background:var(--over)}
+.vm-footer button:active:enabled{transform:scale(.96)}
+.vm-footer .vm-primary,.vm-footer button[aria-pressed=true]{color:var(--on-action);background:var(--blue)}
+.vm-footer .vm-primary:hover:enabled,.vm-footer button[aria-pressed=true]:hover:enabled{background:var(--action-hover)}
+.vm-auto span{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.4;margin-left:2px}
+.vm-auto[aria-pressed=true] span{background:#1ed398;opacity:1}
+@keyframes vm-open{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes vm-wave{to{transform:rotate(360deg)}}
+@keyframes vm-breathe{0%,100%{transform:scale(.974)}50%{transform:scale(1.015)}}
+@keyframes vm-think{0%,100%{transform:scale(.85) rotate(0)}50%{transform:scale(.96) rotate(23deg)}}
+@keyframes vm-speak{0%,100%{transform:scale(.965)}20%{transform:scale(1.06)}48%{transform:scale(.98)}74%{transform:scale(1.025)}}
+@media(max-width:540px){.composerbar .icon.voice-enter{width:31px;height:33px}.vm-setup{gap:8px}.vm-footer .vm-setup button{font-size:14px;min-height:46px;padding:0 14px}.vm-head>div span{margin-left:1px;padding-left:10px}.vm-copy .vm-reply{font-size:16px}}
+@media(max-width:389px){.composerbar .modeBtn{padding-inline:3px}.composerbar .icon.voice-enter{width:29px}.composerbar .modeBtn svg{display:none}}
+@media(max-height:580px){.vm-stage{gap:16px}.vm-copy{min-height:92px}.vm-orb{--size:min(24dvh,30vw)}.vm-footer{gap:8px}.vm-shell{padding-block:9px}.vm-footer button{min-height:44px}.vm-footer .vm-mic{width:44px}}
+@media(prefers-reduced-motion:reduce){.voice-window *,.voice-window *::before{animation:none!important;transition:none!important}.vm-orb,.vm-visual{transform:none}}
+
+.vm-footer .vm-sound{width:54px;padding:0}
+.vm-footer .vm-sound.off{color:var(--muted)}
+.vm-footer .vm-sound[aria-pressed=true]{background:var(--wash);color:var(--ink)}
+.vm-footer .vm-sound[aria-pressed=true]:hover:enabled{background:var(--over)}
+.vm-footer small{max-width:92vw;line-height:1.4}
+@media(max-width:390px){.vm-footer .vm-auto{padding-inline:13px}.vm-buttons{gap:8px}}

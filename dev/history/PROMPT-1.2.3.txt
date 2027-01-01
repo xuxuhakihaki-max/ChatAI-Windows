@@ -1,0 +1,1 @@
+Tiếp tục dự án ChatAI Windows 1.2.3 từ ZIP và HANDOFF.md này. Đọc src/BUILD.txt và dev/results/pc123. Giữ chat, phiên bản, chế độ, bản thảo, dữ liệu cũ, đọc tệp và Auto Web Search. Ưu tiên hoàn thiện giao diện tìm kiếm web, thẻ nguồn và nhãn ngoại tuyến, sau đó kiểm tra Windows 11, RTX 3060 12 GB, RAM 32 GB. Phân biệt các bài chạy thật và mô phỏng. Không chạy dev/work/patch.py.

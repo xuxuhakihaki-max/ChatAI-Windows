@@ -1,0 +1,17 @@
+{
+  "answer": {
+    "via": "Tách dữ liệu theo trường",
+    "text": "{\"ten\":\"bút chì\",\"soluong\":12}"
+  },
+  "result": {
+    "passed": true,
+    "keys": [
+      "ten",
+      "soluong"
+    ],
+    "types": [
+      "string",
+      "number"
+    ]
+  }
+}

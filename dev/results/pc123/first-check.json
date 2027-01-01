@@ -1,0 +1,101 @@
+{
+  "vision": {
+    "code": "def xoa_trung(ds):\n    if not ds:\n        return []\n    \n    result = [ds[0]]\n    for i in range(1, len(ds)):\n        if ds[i] != ds[i-1]:\n            result.append(ds[i])\n    \n    return result\n\nimport json\nreport=[]\nfor ds in [[], [3], [3,3,1,1,2], [3,8,3,1,8,2,1], [\"b\",\"a\",\"b\",\"b\",\"a\",\"d\"]]:\n    original=ds.copy()\n    answer=xoa_trung(ds)\n    expected=list(dict.fromkeys(original))\n    report.append(dict(test=original,expected=expected,got=answer,unchanged=ds==original,ok=ds==original and answer==expected and type(answer)==list))\nprint(json.dumps(report,ensure_ascii=False))\n",
+    "answer": "def xoa_trung(ds):\n    if not ds:\n        return []\n    \n    result = [ds[0]]\n    for i in range(1, len(ds)):\n        if ds[i] != ds[i-1]:\n            result.append(ds[i])\n    \n    return result\n\n# Ví dụ\ndanh_sach = ['a', 'b', 'c', 'b', 'd', 'e']\nkết_quả = xoa_trung(danh_sách)\nprint(kết_quả)  # ['a', 'b', 'c', 'd', 'e']\n\nGiải thích: Hàm xoa_trung giữ thứ tự đầu tiên, loại bỏ các giá trị trùng lặp. Nếu có hai phần tử giống nhau liên tiếp (ví dụ: 'b', 'b') thì chỉ giữ một. Kết quả là danh sách không chứa giá trị trùng lặp, duy trì thứ tự gốc.\n",
+    "report": [
+      {
+        "test": [],
+        "expected": [],
+        "got": [],
+        "unchanged": true,
+        "ok": true
+      },
+      {
+        "test": [
+          3
+        ],
+        "expected": [
+          3
+        ],
+        "got": [
+          3
+        ],
+        "unchanged": true,
+        "ok": true
+      },
+      {
+        "test": [
+          3,
+          3,
+          1,
+          1,
+          2
+        ],
+        "expected": [
+          3,
+          1,
+          2
+        ],
+        "got": [
+          3,
+          1,
+          2
+        ],
+        "unchanged": true,
+        "ok": true
+      },
+      {
+        "test": [
+          3,
+          8,
+          3,
+          1,
+          8,
+          2,
+          1
+        ],
+        "expected": [
+          3,
+          8,
+          1,
+          2
+        ],
+        "got": [
+          3,
+          8,
+          3,
+          1,
+          8,
+          2,
+          1
+        ],
+        "unchanged": true,
+        "ok": false
+      },
+      {
+        "test": [
+          "b",
+          "a",
+          "b",
+          "b",
+          "a",
+          "d"
+        ],
+        "expected": [
+          "b",
+          "a",
+          "d"
+        ],
+        "got": [
+          "b",
+          "a",
+          "b",
+          "a",
+          "d"
+        ],
+        "unchanged": true,
+        "ok": false
+      }
+    ]
+  }
+}

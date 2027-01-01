@@ -1,0 +1,54 @@
+{
+  "shipping": {
+    "key": "shipping",
+    "q": "Viết một hàm JavaScript tên phiShip. Nếu tổng đơn từ 300000 đồng trở lên thì phí là 0, còn lại là 30000. Trả về số, không in. Viết thêm 3 kiểm thử, chú ý giá trị biên.",
+    "expected": [
+      "phiShip",
+      "300000",
+      "30000",
+      "return"
+    ],
+    "negative": [],
+    "files": null,
+    "follow": null
+  },
+  "format": {
+    "key": "format",
+    "q": "Chỉ trả về JSON hợp lệ đúng 2 thuộc tính. Tách tên sản phẩm và số lượng từ “Mua 12 bút chì”. Trường ten kiểu chuỗi, soluong kiểu số.",
+    "expected": [
+      "\"ten\"",
+      "\"soluong\"",
+      "12",
+      "bút chì"
+    ],
+    "negative": [],
+    "files": null,
+    "follow": null
+  },
+  "sales": {
+    "key": "sales",
+    "q": "Một cửa hàng có 15 đơn, 3 đơn bị hủy. Mỗi đơn thành công thu về 45000 đồng. Hãy tính tổng thu, giải thích bằng một phép tính.",
+    "expected": [
+      "540000"
+    ],
+    "negative": [],
+    "files": null,
+    "follow": null
+  },
+  "stock": {
+    "key": "stock",
+    "q": "Dữ liệu ban đầu: kho L có 48 cái và kho K có 29 cái. Từ L chuyển 13 sang K. Trả lời số còn lại ở L và K.",
+    "expected": [
+      "35",
+      "42"
+    ],
+    "negative": [],
+    "files": null,
+    "follow": [
+      "Sau đó kho K xuất 9 cái. Tổng hai kho lúc này là bao nhiêu? Chỉ trả lời số.",
+      [
+        "68"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+.ag-chip,.ag-stop,.ag-panel button,.ag-panel select{font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;border:1px solid var(--ctrl);border-radius:12px;background:var(--base);color:var(--ink);min-height:36px;padding:6px 12px;font-size:14px;font-weight:550}
+.ag-chip,.ag-stop{flex-shrink:0;border-radius:20px}
+.ag-chip:hover,.ag-panel button:hover{background:var(--wash)}
+.ag-chip i,.ag-stop i{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+.ag-on i{background:#1baf7b}
+.ag-chip span{font-size:12px;color:var(--muted)}
+.ag-stop,.ag-panel .ag-stop,.vm-head button.ag-stop{background:#bb2534;color:white;border:0;min-height:36px;font-size:14px;font-weight:600;padding-inline:13px;border-radius:22px;display:inline-flex;gap:6px;width:auto}
+.ag-stop:hover,.ag-panel .ag-stop:hover{background:#a21d29}
+.ag-stop i{background:#fff;border-radius:2px}
+.ag-panel{color:var(--ink);background:var(--base);border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 70px #0002;width:min(446px,94vw);padding:22px;max-height:88dvh;margin:auto;text-align:left;line-height:1.5;overflow:auto;font-size:15px;white-space:normal}
+.ag-panel::backdrop{background:#1116}
+.ag-panel[open]{display:block}
+.ag-panel:not([open]){display:none}
+.ag-row,.ag-line{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.ag-panel h2,.ag-panel h3{font-size:20px;margin:0 auto 0 0;letter-spacing:-.5px;font-weight:600}
+.ag-panel h3{font-size:15px;margin:21px 0 8px}
+.ag-panel .ag-close{border:0;font-size:25px;padding:3px 9px;line-height:1}
+.ag-panel .ag-line{padding:15px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;font-size:14px}
+.ag-panel .ag-switch{width:44px;min-height:26px;border-radius:24px;padding:3px;background:var(--ctrl);justify-content:flex-start;border:0}
+.ag-switch i{width:20px;height:20px;border-radius:100%;background:white;box-shadow:0 1px 3px #0003}
+.ag-panel .ag-switch[aria-checked=true]{background:#14815d;justify-content:flex-end}
+.ag-panel p,.ag-panel small,.ag-panel [role=status],.ag-panel li div{font-size:13px;color:var(--muted);line-height:1.55;overflow-wrap:anywhere}
+.ag-panel p{margin:14px 0 7px}
+.ag-panel small{display:block}
+.ag-panel .ag-note,.ag-panel .ag-note div{color:var(--red)}
+.ag-panel select{font-size:13px;max-width:100%}
+.ag-panel ol{padding:0;list-style:none;overflow:auto;max-height:29dvh;margin:0}
+.ag-panel li{padding:8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;font-size:13px}
+.ag-panel pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:26dvh;margin:4px 0 12px;background:var(--wash);color:var(--ink);padding:12px;border-radius:12px;font:14px/1.5 system-ui}
+.ag-confirm .ag-row{justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+.ag-confirm .ag-stop{margin-right:auto}
+.ag-panel .ag-allow,.ag-panel .ag-allow:hover{background:var(--blue);color:var(--on-action)}
+@media(max-width:1150px){.ag-chip span{display:none}}
+@media(max-width:700px){
+ main>header:has(.ag-chip) .modelBtn{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ .ag-chip,.ag-stop{font-size:13px;padding:6px 9px;gap:5px}
+ .ag-panel{padding:17px}
+ .ag-panel .ag-row{gap:6px}
+ .ag-panel button{font-size:13px;padding-inline:10px}
+ .ag-chip.ag-on{padding-inline:7px}
+ .ag-stop i{display:none}
+}
+@media(max-width:400px){
+ main>header:has(.ag-stop) .modelBtn{max-width:44px}
+ .ag-panel .ag-confirm .ag-row button{flex:1}
+ .ag-chip i{display:none}
+ .ag-chip.ag-on{border-color:#20996f}
+}
+.ag-shot{position:relative;display:block;max-width:100%;margin:12px auto}
+.ag-shot img{width:100%;height:auto;display:block;border-radius:8px}
+.ag-shot i{position:absolute;border:3px solid #ee243c;border-radius:50%;width:18px;height:18px;box-shadow:0 0 0 2px white,0 0 5px 3px #0007;transform:translate(-50%,-50%);pointer-events:none}
+@media(max-width:420px){
+ .phone-lan main>header:has(.ag-chip) .modelBtn{font-size:0;flex:0 0 26px;display:flex;justify-content:center;padding-inline:3px}
+ .phone-lan main>header:has(.ag-chip) .modelBtn svg{margin:0}
+ .phone-lan main>header:has(.ag-chip) .modelBtn::before{content:"PC";font-size:12px}
+ .phone-lan main>header:has(.ag-chip) .modelBtn svg{display:none}
+}

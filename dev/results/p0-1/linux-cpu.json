@@ -1,0 +1,42 @@
+{
+  "Version": "ChatAI-PC-1.2.1",
+  "Platform": "linux/amd64",
+  "Started": "2026-12-28T16:04:17.478064848Z",
+  "Finished": "2026-12-28T16:04:55.413301516Z",
+  "Phase": "complete",
+  "Message": "Đã đo xong. Các mô hình đã dừng.",
+  "Rows": [
+    {
+      "ID": "mini",
+      "Model": "Mini 0.6B",
+      "Phase": "ok",
+      "Device": "CPU",
+      "Notice": "Không tìm thấy GPU Vulkan khả dụng. Đã dùng CPU.",
+      "Problem": "",
+      "Released": true,
+      "Cards": [],
+      "ReadyMS": 4250,
+      "RequestMS": 1620,
+      "CompletionTokens": 64,
+      "GenerationTPS": 43.09,
+      "EndToEndTPS": 39.5
+    },
+    {
+      "ID": "pro",
+      "Model": "Vision 8B",
+      "Phase": "ok",
+      "Device": "CPU",
+      "Notice": "Không tìm thấy GPU Vulkan khả dụng. Đã dùng CPU.",
+      "Problem": "",
+      "Released": true,
+      "Cards": [],
+      "ReadyMS": 16251,
+      "RequestMS": 15557,
+      "CompletionTokens": 64,
+      "GenerationTPS": 4.59,
+      "EndToEndTPS": 4.11
+    }
+  ],
+  "Method": "Một câu hỏi mẫu, tối đa 64 token, tự động chọn thiết bị. Tốc độ sinh từ bộ chạy. Tốc độ cả lượt gồm xử lý đầu vào và nhận câu trả lời.",
+  "VRAM": "MiB toàn card NVIDIA, gồm cả ứng dụng khác. Lấy mẫu khi nạp xong và mỗi giây trong lúc sinh. null hoặc mảng trống là thiếu dữ liệu."
+}

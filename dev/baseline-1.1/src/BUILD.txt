@@ -1,0 +1,24 @@
+﻿ChatAI 1.1 • Mã nguồn cho người phát triển
+
+Chạy bản đóng gói không cần cài Go, Python hoặc Node.js.
+Để biên dịch lại trình khởi động, mở PowerShell trong thư mục src
+trên Windows x64 có Go 1.27.5. Tắt ứng dụng trước khi thay tệp.
+
+go test -buildvcs=false ./...
+go build -buildvcs=false -trimpath -ldflags="-H windowsgui -s -w" -o ../ChatAI.exe .
+
+Các tệp models.json và engine.json ở đây được nhúng khi biên dịch.
+Giữ nguyên tệp chatai_windows_amd64.syso để dùng biểu tượng ChatAI.
+Ứng dụng đọc các tệp giao diện từ thư mục app khi chạy.
+Mã giao diện gốc đã được đóng gói trong app/app.js và part-*.js.
+Sau khi thay đổi desktop.jsx có thể biên dịch lại bằng esbuild.
+
+esbuild desktop.jsx --jsx-factory=h --jsx-fragment=React.Fragment --format=esm --outfile=../app/desktop.js
+
+Chế độ ChatAI.exe --no-browser dùng khi thử thủ công. Sau khi chạy,
+truy cập http://127.0.0.1:18186/ và chọn Thoát ứng dụng khi kết thúc.
+
+Đã kiểm tra giao diện và chạy bốn mô hình bằng bản biên dịch Linux CPU
+của cùng mã nguồn và llama.cpp b13731. Đã mô phỏng lỗi GPU để thử
+cơ chế chuyển CPU. Tệp Windows x64 được biên dịch chéo. Cần xác nhận
+việc chạy trực tiếp trên Windows và trên card đồ họa thật.

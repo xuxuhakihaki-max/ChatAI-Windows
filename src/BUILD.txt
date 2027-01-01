@@ -1,0 +1,111 @@
+﻿ChatAI Windows 1.3.0 • Hướng dẫn cho lập trình viên
+
+Giải nén, chép models vào cạnh ChatAI.exe rồi mở EXE. Để biên dịch lại,
+làm việc trên một bản sao. Tắt ứng dụng trước khi thay thế tệp.
+
+Từ thư mục ChatAI có package.json, dùng Node 24, npm và esbuild 0.27.2.
+
+npm ci
+npm run build:ui
+
+Đầu ra gồm app/desktop.js, app/plus.js, app/code-worker.js và app/documents-worker.js.
+Giữ app/check.js, app/start.js, app/app.js, các part-*.js, PDF worker, HTML, CSS, icon và WASM.
+Lõi app/app.js từ bản 1.1 có dạng bundle, đã tích hợp các mô-đun 1.2.
+Không có cây JSX gốc của lõi trước khi bundle. Không chạy lại tập lệnh
+dev/work/patch.py trên mã đã sửa vì nó ghi đè app/app.js từ nền 1.1.
+
+Từ thư mục src với Go 1.27.5 trên Windows x64, chạy trong PowerShell
+
+go build -buildvcs=false -trimpath -ldflags="-H windowsgui -s -w" -o ..\ChatAI.exe .
+
+Lệnh tương ứng dùng trên Linux amd64 khi đóng gói Windows
+
+GOOS=windows GOARCH=amd64 go build -buildvcs=false -trimpath -ldflags="-H windowsgui -s -w" -o ../ChatAI.exe .
+
+Giữ src/chatai_windows_amd64.syso để nhúng biểu tượng. Hai tệp engine.json
+và models.json được nhúng lúc dựng. Giữ nguyên engine và đường dẫn DLL.
+
+app/quickjs.wasm lấy từ @jitl/quickjs-wasmfile-release-sync 0.32.0,
+dist/emscripten-module.wasm. CPython WASI 3.14.11 lấy từ
+https://github.com/brettcannon/cpython-wasi-build/releases/download/v3.14.11/python-3.14.11-wasi_sdk-24.zip
+
+Để tạo lại Python WASM và thư viện, từ thư mục ChatAI chạy
+python src/ui/prepare-python.py python-3.14.11-wasi_sdk-24.zip
+
+Tập lệnh kiểm SHA-256, đặt trần bộ nhớ WebAssembly 96 MiB và nén các tệp
+thư viện chuẩn. Gói đã có sẵn kết quả. Dấu thời gian bên trong ZIP có thể đổi.
+Bộ chạy llama.cpp b13731 đã có các tệp CPU và Vulkan cho Windows x64.
+
+
+Bổ sung 1.2.1
+app/check.js, app/start.js, app/start.css, app/start.html và app/index.html
+là tệp tĩnh. Không cần npm để sửa riêng phần Kiểm tra máy. Giữ hai trang
+start.html và index.html trùng nhau. Chạy kiểm thử mới theo dev/README.md.
+Mã Go dùng thêm check.go, check_metrics.go, check_windows.go và check_linux.go.
+Bản Windows dùng công cụ nvidia-smi có sẵn nếu tìm thấy. Không cài trình điều khiển.
+
+Bổ sung 1.2.2
+Giữ app/theme.css và app/appearance.js trong gói. Tên thương hiệu chỉ có chữ
+ChatAI. Không cần dựng lại biểu tượng trừ khi đổi chữ. Để tạo lại chữ và
+tài nguyên icon từ Inter Bold đi kèm, cài riêng Playwright cho Node và
+Chromium trong môi trường phát triển và chạy node dev/work/wordmark.cjs
+từ gốc ChatAI, sau đó dựng lại EXE. TEST_CHROMIUM có thể trỏ tới đường
+dẫn trình duyệt thử. Kiểm tra khớp icon sau khi đã có bản dựng Windows.
+
+
+Bổ sung 1.2.3
+Mở thư mục src khi chạy các lệnh Go. go.mod và go.sum ghi phiên bản
+golang.org/x/net/html dùng cho src/web.go. Giữ thư mục src/vendor
+kèm giấy phép để Go có thể biên dịch ngoại tuyến. src/news.go đọc RSS
+bằng encoding/xml. Không cần cài thêm dịch vụ hoặc khóa API.
+Trong src, chạy go test -buildvcs=false ./... để thử không cần mạng.
+Để thử ba truy vấn công khai, đặt CHATAI_LIVE_WEB=1 trong môi trường
+và chạy go test -buildvcs=false -count=1 -v -run TestWebLive
+Các yêu cầu tra cứu được gửi thật khi bật bài thử này.
+Mã giao diện nằm trong src/ui/web.js, web-sources.jsx, composer.js
+và app/app.js. Xem thêm dev/work/pc123 và dev/results/pc123.
+
+Bổ sung 1.2.4
+Mã nguồn src/ui/history.js được xuất qua plus.jsx, dùng trong app/app.js.
+src/ui/tables.js cần dựng lại cả plus.js và documents-worker.js.
+src/prompt.go đo ngữ cảnh dài bằng /apply-template và /tokenize trên
+tiến trình llama-server cục bộ. src/gpu.go đặt tham số GPU và dự phòng.
+src/cuda.go chỉ tải khi người dùng gọi Them-CUDA.cmd và đồng ý tải.
+src/check.go, app/check.js và hai trang khởi động có thêm kế hoạch core
+để kiểm tra bốn mô hình tại chỗ. Xem dev/work/core124/README.md.
+
+
+Bổ sung 1.2.5
+Voice Mode dùng src/ui/voice.jsx và voice-audio.js, dựng bằng npm run ui:plus.
+Giữ app/voice.css và app/voice-pcm.js, không chạy tập lệnh patch.py cũ.
+Giữ nguyên engine/whisper và src/whisper.json. Thư mục này có bộ chạy CPU
+độc lập với llama.cpp. Tệp trọng số Whisper nằm riêng trong models.
+Xem dev/work/core125/README.md, dev/results/final125 và licenses/Whisper.md.
+
+Bổ sung 1.2.6
+Xem dev/work/core126/README.md. Giữ src/tts_reader.py và src/tts.json
+khi biên dịch. Go nhúng cả hai vào EXE. Giữ nguyên engine/tts khi phân phối.
+Thư mục này dùng Python 3.13.12 Windows x64 độc lập với Python WASM.
+Chạy npm run build:ui trước bước Go. Đóng gói sau khi bỏ node_modules,
+tệp tạm và models. Tạo lại SHA256SUMS.txt cho bản phân phối.
+
+Bổ sung 1.2.7
+Mã LAN ở src/lan.go, src/ui/connect.js và src/ui/phone.js.
+npm run build:ui bao gồm ui:lan. Bản QR được tạo tại chỗ. Giữ nguyên
+app/join.html, app/join.js, app/lan.css và hai trang khởi động trùng nhau.
+Xem dev/work/core127/README.md và dev/results/core127.
+
+Bổ sung 1.2.8
+Giữ src/lan_tls.go, lan_key_windows.go và lan_key_linux.go. Không đưa bất
+kỳ chứng chỉ hoặc khóa tạo trên máy thử vào bản phát hành. Dựng lại ui:lan
+và ui:plus. Xem dev/work/core128/README.md và dev/results/core128.
+
+Bổ sung 1.2.9
+Giữ app/web-launch.js đi cùng src/web_launch.go, src/browser_*.go và
+src/foreground_windows.go. Windows x64 dùng UI Automation qua COM.
+Xem dev/work/core129/README.md và dev/results/core129.
+
+Bổ sung 1.3.0
+Giữ agent_accessibility.ps1 bên cạnh agent_screen_windows.go để go:embed.
+Chạy npm ci, npm run build:ui rồi dùng lệnh trong dev/work/core130/README.md.
+Không chạy lại các script vá giao diện lịch sử. Không đóng gói models hoặc node_modules.

@@ -1,0 +1,1 @@
+window.ChatAILocal="Qwen3";

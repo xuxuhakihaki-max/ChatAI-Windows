@@ -1,0 +1,315 @@
+﻿ChatAI 1.3.0 cho Windows x64 • Chat, tài liệu và bản thảo
+Trợ lý cá nhân chạy trên máy • Bản phát hành tách mô hình
+
+AI AGENT 1.3.0
+Mở chat như cũ. Để dùng Agent, cài và mở Ollama trên PC.
+Trong PowerShell chạy ollama pull qwen3:8b rồi ollama pull minicpm-v:latest.
+Chọn Agent để xem trạng thái, đổi mô hình hoặc dừng. Xác nhận trên PC.
+Esc, nút đỏ Dừng hoặc nói dừng lại khi đang ở Voice Mode sẽ ngắt tác vụ.
+Đọc mục AI Agent trong README.md trước khi dùng. Không chạy với quyền quản trị.
+
+MỞ LẦN ĐẦU
+
+1. Bấm chuột phải vào tệp ZIP, chọn Giải nén tất cả (Extract All).
+   Chọn thư mục có quyền ghi, ví dụ D:\ChatAI. Giữ nguyên cấu trúc thư mục.
+2. Chép thư mục models cũ vào cạnh ChatAI.exe. Kiểm tra tệp .gguf nằm
+   trực tiếp trong ChatAI\models. Bản ZIP này không kèm mô hình.
+3. Nhấp đúp ChatAI.exe. Nếu trình duyệt không tự mở, truy cập
+   http://127.0.0.1:18186/ bằng hồ sơ cũ. Không cần Python hay khóa API.
+4. Chọn mô hình đã chép rồi bấm Mở. Nếu thiếu tệp, bạn có thể tải
+   qua Internet ngay trong ứng dụng. Mini 0.6B phù hợp để thử nhanh.
+
+KẾT NỐI ĐIỆN THOẠI QUA WI-FI LAN
+
+• Mở mô hình trên PC. Bấm biểu tượng điện thoại trên thanh công cụ và
+  bật Cho phép điện thoại kết nối. Nếu Windows Firewall hỏi, chỉ chọn
+  Private networks và Allow trên mạng riêng tin cậy.
+• Mở Chrome Android hoặc Safari iPhone trên cùng mạng với PC. Quét QR
+  hoặc nhập địa chỉ HTTPS và PIN. Tắt PIN thì dùng QR hoặc link đầy đủ.
+  Chỉ tiếp tục khi khớp IP hiển thị trên PC, trên Wi-Fi tin cậy.
+• Cài Whisper trên PC. Trên điện thoại bấm sóng âm, cho phép micro rồi
+  bật Rảnh tay. Giữ màn hình mở và nói chen để ngắt giọng đang phát.
+  Nếu máy cần chứng chỉ tin cậy, xem mục Nếu điện thoại vẫn chặn micro
+  trên PC và README.md. Không cài chứng chỉ không rõ nguồn gốc.
+• Loa phát trên điện thoại. Lệnh mở và đóng ứng dụng chạy trên PC.
+  Giữ kín link, QR và PIN. Tắt LAN hoặc đổi mã trên PC để ngắt phiên.
+  Lịch sử HTTP cũ trên điện thoại không tự chuyển sang địa chỉ HTTPS.
+
+CHẾ ĐỘ GIỌNG NÓI VÀ LỆNH NHANH
+
+• Mở một mô hình chat. Bấm biểu tượng sóng âm cạnh ô nhập. Lần đầu,
+  tải Whisper Small (190 MB) hoặc Base (60 MB). Đã chép tệp phù hợp
+  vào models thì có thể dùng ngay. Cho phép micro và nói một câu.
+• Dừng nói khoảng một giây hoặc bấm quả cầu để gửi. Mỗi lượt thu tối đa
+  khoảng 29 giây. Chạm lại vào quả cầu để nói tiếp, hoặc bật Rảnh tay.
+  Tắt micro để tạm nghỉ. Nút X hoặc Esc đưa bạn về chat chữ.
+• Whisper chạy CPU. Âm thanh của chế độ này được chuyển thành chữ trên máy.
+  Nút loa cho phép tắt hoặc bật giọng phản hồi. Khi bật, phần chữ cần
+  đọc được gửi tới Microsoft qua edge-tts. Giọng Hoài My không cần API key.
+  Nếu mất mạng, dùng giọng Việt cục bộ do trình duyệt cung cấp hoặc xem
+  phụ đề. Nói chen khi micro mở hoặc bấm quả cầu để ngắt giọng đọc.
+• Mỗi lượt chỉ gửi một lệnh riêng, không kèm tệp. Có thể gõ thay vì nói.
+  “Mở Zalo” tìm ứng dụng trong Start Menu trước. “Mở web Facebook” hoặc
+  “mở abc.com” vào thẳng trang. “Mở trang chủ NVIDIA” tra DuckDuckGo.
+  “Phát học Python trên YouTube” mở video đầu tiên nếu lấy được link.
+  “Tìm trên YouTube học Python” mở danh sách. Trình duyệt quyết định tự phát.
+• Thử “mở YouTube” → “đóng tab vừa mở”. Các lệnh “đóng web”, “tắt web”,
+  “đóng trang web”, “đóng tab”, “tắt tab” dùng Ctrl+W khi xác định được đích.
+• “Tắt trình duyệt”, “tắt hẳn trình duyệt”, “đóng Chrome” hoặc “đóng Edge”
+  đóng cả cửa sổ đích. Hãy lưu công việc trước. ChatAI không ép dừng tiến trình.
+  Nếu nói tên Edge khó nhận, hãy nói “đóng Microsoft Edge” hoặc gõ lệnh.
+• Khi Windows từ chối chuyển tiêu điểm hoặc tab đã thay đổi, ChatAI có thể
+  dừng thao tác. Chọn đúng thẻ trên PC rồi bấm Ctrl+W khi cần.
+• Khi đổi sang ứng dụng khác, ChatAI tạm ngưng nghe. Bật lại micro khi
+  quay về nếu muốn tiếp tục. Không có chế độ nghe ngầm khi đã đóng.
+  
+THAO TÁC CHÍNH TRONG 1.2.9
+
+• Thương hiệu chỉ còn chữ ChatAI. Chọn biểu tượng mặt trăng hoặc mặt trời
+  để chuyển nền tối và sáng. Chọn tên mô hình ở đầu màn hình để đổi.
+• Nhấn Enter để gửi, Shift+Enter để xuống dòng. Bấm ô vuông hoặc Esc để dừng.
+  Lúc mất kết nối, dùng Thử lại. Câu chưa gửi chỉ ở trong thẻ đang mở.
+• Di chuột lên câu hỏi, chọn Sửa câu hỏi rồi bấm Ctrl+Enter. Chuyển bằng
+  hai mũi tên cạnh số phiên bản. Tin cũ vẫn có trong bản sao lưu JSON.
+• Chọn nút bên cạnh dấu cộng để đặt chế độ và độ dài. Mở lại nút này khi
+  muốn điều chỉnh phần còn lại. Khi đọc tệp, bấm Hủy đọc nếu chọn nhầm.
+• Trong Bản thảo, chọn vùng cần sửa, xem đề xuất rồi áp dụng hoặc bỏ qua.
+  Ctrl+Z ngay sau khi áp dụng sẽ hoàn tác. Bấm Lưu để giữ qua lần mở sau.
+  Nếu cùng sửa ở hai thẻ, chọn Lưu bản riêng để giữ cả hai.
+• Cuộc trò chuyện dài mở 20 lượt gần nhất. Chọn Xem tin nhắn cũ hơn ở đầu
+  đoạn chat để đọc thêm. Dùng nút mũi tên xuống để về tin mới.
+
+KIỂM TRA MÁY
+
+• Trước khi đổi phiên bản, sao lưu ở Không gian cá nhân, thoát ứng dụng
+  cũ và giải nén vào thư mục khác. Giữ đúng hồ sơ trình duyệt cũ.
+• Chép các tệp đúng tên từ thư mục models cũ nếu đã có. Nếu cần tải,
+  dùng Tải và mở ở màn hình chính. Sau đó, trong trang chat, bấm tên
+  mô hình và chọn Dừng và đổi mô hình để quay về trạng thái chờ.
+• Chọn Kiểm tra máy → Mini → Instruct 4B → Vision 8B → Qwen3.5 9B
+  rồi bấm Bắt đầu đo. Bốn mô hình cần khoảng 15,68 GB trên ổ đĩa.
+  ChatAI nạp và dừng từng mô hình, bỏ qua tệp chưa tải, không tự tải thêm.
+  Vẫn có thể đo riêng Mini, Vision 8B hoặc cặp Mini và Vision 8B.
+• Tự động thử GPU rồi CPU, độc lập với lựa chọn Chỉ CPU khi chat. Nếu
+  ứng dụng đang nạp mô hình hoặc trả lời thì không thể bắt đầu đo.
+  Dùng Dừng đo để hủy. Đóng bảng vẫn tiếp tục đo trong phiên này.
+• Khi xong chọn Tải báo cáo JSON trước khi mở lại mô hình hoặc thoát.
+  Xem Device của từng mô hình. Nếu ghi CPU thì chưa xác nhận chạy GPU.
+  VRAM là tổng bộ nhớ đang dùng trên mỗi card NVIDIA, tính bằng MiB.
+  Cards rỗng nếu không lấy được số liệu. Không cần cài gì thêm để chat.
+  Khi không có số đo, có thể ghi tay từ Trình quản lý tác vụ của Windows,
+  mục Hiệu suất → GPU → Bộ nhớ GPU chuyên dụng.
+• Báo cáo có nhãn thiết bị, thời gian, phiên bản và tên card nếu đọc được.
+  Không chứa lời nhắn, câu trả lời, khóa phiên hay dữ liệu cá nhân đã lưu.
+  Chỉ gửi báo cáo nếu muốn đối chiếu. Giữ riêng tệp sao lưu hội thoại.
+
+MÔ HÌNH
+
+• Qwen3.5 9B     6,60 GB    Qwen3.5-9B
+  Cần cả tệp mmproj tương ứng để sử dụng bộ xử lý ảnh.
+• Vision 8B      6,19 GB    Qwen3-VL-8B-Instruct
+  Nên thử trên máy có RTX 3060 12 GB và RAM 32 GB. Hỗ trợ ảnh.
+• Vision 2B      1,93 GB    Qwen3-VL-2B-Instruct
+  Dùng để thử nhanh việc đọc ảnh, ảnh chụp màn hình hoặc văn bản.
+• Instruct 4B    2,50 GB    Qwen3-4B-Instruct-2507
+  Dùng cho văn bản, tài liệu và lập trình.
+• Mini 0.6B       397 MB    Qwen3-0.6B
+  Bản nhỏ để thử cài đặt và hội thoại đơn giản.
+
+WINDOWS 11 · RTX 3060 12 GB · RAM 32 GB
+
+• Chọn Tự động. Gói có sẵn Vulkan và CPU. Nếu đã thêm CUDA, ChatAI
+  thử CUDA trước, sau đó Vulkan, cuối cùng là CPU khi GPU không dùng được.
+  Khi GPU ngừng giữa lượt, đợi nạp xong rồi bấm Trả lời lại.
+• Mỗi lần chỉ mở một mô hình. ChatAI yêu cầu cửa sổ 12.288 token,
+  cho llama.cpp tự cân đối số lớp GPU, nhắm để trống 1.536 MiB VRAM.
+  Đây là mức dự phòng, dung lượng thực tế phụ thuộc driver và phần mềm khác.
+• Có thể dùng ngay Vulkan mà không cần cài thêm CUDA. Để thử CUDA, thoát
+  ChatAI, nhấp đúp Them-CUDA.cmd và chọn Y. Công cụ tải khoảng 784 MB từ
+  bản phát hành llama.cpp b13731 của ggml-org trên GitHub. Cần trống 2 GB.
+  Chờ hộp thông báo của ChatAI. Chương trình chỉ lưu bốn DLL đã xác minh
+  trong engine\cuda, không thay driver hay cần cài CUDA Toolkit toàn hệ thống.
+• Mở lại ChatAI.exe → Tự động → Kiểm tra máy để xem thiết bị và tốc độ.
+  Nếu CUDA không hoạt động, thoát ứng dụng và di chuyển thư mục engine\cuda
+  ra ngoài ChatAI để dùng lại Vulkan. Không chép DLL lẻ vào thư mục engine.
+Nhìn góc trên bên phải để biết đang dùng CPU hay GPU.
+Nếu thiếu bộ nhớ, chọn Chỉ CPU hoặc dùng một mô hình nhỏ hơn.
+Ứng dụng không tự thay đổi trình điều khiển hay thiết lập Windows.
+
+ĐỔI MÔ HÌNH, TẮT ỨNG DỤNG VÀ NÂNG CẤP
+
+• Bấm tên mô hình ở góc trên bên trái để trở lại màn hình chọn.
+  Bấm Dừng và đổi mô hình rồi chọn mô hình khác. Cùng thẻ trình duyệt
+  sẽ mở lại cuộc trò chuyện đã lưu khi bạn quay lại.
+• Bấm Thoát ứng dụng ở màn hình chọn để dừng hẳn. Khi đóng tất cả
+  thẻ, máy chủ sẽ tự tắt sau khoảng 5 phút nếu không đang nạp hoặc tải.
+  Nhấp lại ChatAI.exe để mở phiên đang chạy.
+• Nếu đã dùng bản 1.0 hoặc 1.1, trước hết hãy sao lưu từ Không gian cá nhân.
+  Tắt bản cũ rồi chép các tệp .gguf cùng tên trong src/models.json từ thư mục models
+  cũ sang models mới. Đừng chép đè app hoặc engine. Dùng đúng hồ sơ
+  trình duyệt cũ trên cùng địa chỉ để truy cập lịch sử đã lưu.
+• Mở Cài đặt để sao lưu hoặc khôi phục. Khôi phục thay thế dữ liệu
+  hiện tại. Không trộn hai bản sao. Đừng chia sẻ tệp JSON chứa dữ liệu riêng.
+
+CHAT VÀ LÀM VIỆC
+
+• Nhấn Nhanh để bật Kiểm tra kỹ. Với câu hỏi cần mô hình, ChatAI
+  soạn bản nháp rồi rà lại trước khi trả lời. Nhấn lần nữa để trở về
+  Nhanh. Máy tính, phép đếm, trí nhớ và câu trả lời đã dạy chạy trực tiếp.
+  Kết quả có thể sai dù đã rà soát. Nên kiểm tra dữ kiện quan trọng.
+• Với mô hình có hỗ trợ ảnh, dùng dấu cộng → Thêm ảnh, kéo thả hoặc dán một ảnh
+  JPG, PNG, WebP tối đa 15 MB. Hỏi cụ thể, ví dụ “Mã đơn hàng là gì?”.
+  Ảnh được thu nhỏ trên máy. Bản sao lưu không chứa điểm ảnh. Tên ảnh
+  và phần chữ trao đổi có thể nằm trong lịch sử. Khi mở lại phiên,
+  hãy gửi lại ảnh nếu cần mô hình nhìn vào ảnh lần nữa.
+• Dấu cộng → Tải tệp lên để hỏi về tối đa ba tài liệu. Đọc PDF có
+  lớp văn bản, DOCX, TXT, CSV và mã nguồn. Với bản quét, gửi ảnh từng
+  trang bằng Vision. Ứng dụng chỉ chọn một số đoạn để làm ngữ cảnh.
+• Hỏi giá, thời tiết hoặc tin tức. Ô soạn sẽ hiện từ khóa tìm kiếm.
+  ChatAI chỉ gửi truy vấn khi bạn gửi câu hỏi. Không cần bật công tắc.
+  Tìm kiếm thông thường dùng DuckDuckGo, tin thời sự dùng Google Tin tức.
+  Ví dụ “Thời tiết Hà Nội hôm nay?” hoặc “Tin tức công nghệ Việt Nam”.
+  Bấm “Đã tìm kiếm trên web” để xem truy vấn. Rê chuột lên thẻ nguồn
+  để xem tiêu đề, bấm thẻ để mở bài. Nút Nguồn mở danh sách chi tiết.
+  Chỉ có tối đa 4 đoạn trích hoặc tiêu đề có ngày đăng, không đọc toàn bài.
+  Các đoạn trích có thể cũ. Kiểm tra giờ, địa điểm và đơn vị tại nguồn.
+  Nếu không lấy được kết quả, ChatAI trả lời trên máy kèm thông báo.
+  Bấm Dừng trong khi tìm để hủy cả lượt. Trả lời lại sẽ tìm mới.
+• Nút Tra cứu vẫn dùng riêng cho Wikipedia tiếng Việt. Nhập từ khóa,
+  nhấn Tìm rồi chọn đoạn cần đính kèm. Không tìm tự động khi có tệp,
+  ảnh hoặc trích đoạn thủ công đi kèm.
+• Câu đang gõ được giữ tạm trong thẻ khi tải lại hoặc đổi mô hình.
+  Mở cuộc trò chuyện có nhãn Nháp để viết tiếp. Câu chưa gửi không
+  vào bản sao JSON. Dùng Bản thảo và nhấn Lưu để giữ lâu dài.
+  Hãy đính kèm lại ảnh hoặc trích đoạn Wikipedia chưa gửi nếu cần.
+• Dự án cho phép đặt hướng dẫn chung, tạo dự án có hướng dẫn riêng
+  và nhóm các cuộc trò chuyện. Chọn dự án rồi tạo cuộc trò chuyện.
+  Dùng menu ba chấm cạnh cuộc trò chuyện để đổi dự án. Thư viện
+  và trí nhớ dùng chung trong cùng hồ sơ trình duyệt.
+• Dưới câu trả lời, bấm biểu tượng bút để sửa, xem trước, lưu bản thảo
+  hoặc tải tệp Word / Markdown. Bản gốc vẫn còn. Bấm biểu tượng nhánh
+  để tiếp tục từ một câu trước đó trong cuộc trò chuyện mới.
+• Nhắn “Tôi tên là An”, mở cuộc trò chuyện mới và hỏi “Tôi tên gì?”.
+  Mở Trí nhớ để chỉnh hoặc xóa. Dạy lại lưu đáp án mẫu và ví dụ
+  liên quan vào ngữ cảnh. Ứng dụng không huấn luyện lại mô hình.
+• Thử “Tính tổng từ 1 đến 100” hoặc “Đếm số ký tự trong "ChatAI"”
+  với dấu ngoặc kép. Phép đếm từ tách theo khoảng trắng.
+• Khi trò chuyện dài, chỉ một phần lịch sử được gửi cho mô hình. ChatAI
+  giữ các lượt gần nhất và tìm lại tối đa bốn cặp hỏi đáp cũ theo từ khóa
+  ở nhánh đang mở. Để nhắc lại một việc đã lâu, nêu tên hoặc mã cụ thể.
+  Bản sao lưu giữ nguyên nội dung, kể cả khi phải rút gọn ngữ cảnh tạm.
+• Đính kèm riêng một tệp CSV hoặc TSV, dòng đầu là tên cột. CSV dùng
+  dấu phẩy hoặc chấm phẩy, TSV dùng tab. Lưu UTF-8 hoặc UTF-16 có BOM.
+  Các câu sau được tính trực tiếp trên toàn bảng, không qua mô hình.
+  “Tính tổng Doanh thu theo từng Khu vực”
+  “Trung bình cột Giá”, “Giá trị lớn nhất cột Giá”, “Nhỏ nhất cột Giá”
+  “Đếm số dòng theo cột Khu vực”
+  “Đếm số ô trống cột Giá”, “Đếm ô có dữ liệu cột Giá theo Khu vực”
+  “Đếm số giá trị khác nhau cột Mặt hàng”
+• Dùng số thuần, bỏ ký hiệu tiền và dấu phân cách hàng nghìn. Dấu chấm
+  hoặc phẩy trong ô số được hiểu là dấu thập phân. Với CSV ngăn bằng dấu
+  phẩy, đặt số thập phân dùng phẩy trong ngoặc kép. Ví dụ "12,50".
+  Ô trống không đi vào mẫu số trung bình, giá trị 0 vẫn được tính.
+  Tên cột có từ “theo” cần đặt trong ngoặc kép. Tối đa 150 nhóm.
+  Đếm giá trị khác nhau có phân biệt hoa thường và bỏ qua ô trống.
+
+BẢN THẢO VÀ CÔNG CỤ TRONG 1.2
+
+• Chọn Bản thảo ở cột trái để tạo văn bản, Python, JavaScript hoặc HTML.
+  Nhấn Mở mã trên khối mã để đưa sang trình soạn thảo. Dùng Chạy hoặc
+  Ctrl + Enter với Python và JavaScript. Nhập mỗi giá trị trên một dòng.
+  JavaScript dùng QuickJS với một số hàm mô phỏng Node. Python dùng WASI
+  và một phần thư viện chuẩn. Không dùng để chạy dự án tùy ý hoặc cài gói.
+• Lưu bằng nút Lưu hoặc Ctrl + S trong bản thảo. Lịch sử giữ tối đa 6
+  phiên bản trước. Bôi đen một đoạn rồi nhập yêu cầu sửa ở cuối khung.
+  Xem và duyệt đề xuất trước khi áp dụng. HTML chỉ xem trước trang tĩnh.
+  Khi chat tạm thời, dùng Tải xuống để giữ nội dung. Đóng trang sẽ mất
+  thay đổi chưa lưu. Nếu trình duyệt báo lỗi lưu, xuất bản sao ngay.
+• Thử “Tính 17,5% của 840000”, “Đổi 499 giờ 54 phút ra ngày, giờ và
+  phút” hoặc “Giải phương trình 3x + 7 = 31”. Chỉ một số mẫu câu đi qua
+  máy tính. Xem nhãn dưới câu trả lời để biết công cụ đã dùng.
+• Một số câu hỏi yêu cầu chỉ nêu đầu ra của đoạn mã số học đơn giản
+  do bạn nhập có thể được chạy tự động trong Worker. Mã do AI trả lời
+  chỉ chạy khi bạn mở và nhấn Chạy. Xem kỹ trước khi chạy mã.
+• Đọc HANDOFF.md để biết các lỗi còn tồn tại và cách chuyển dự án.
+  Thư mục dev chỉ chứa tư liệu phát triển. Để chuyển dữ liệu cá nhân
+  sang máy khác, tải tệp JSON từ Không gian cá nhân → Sao lưu và giữ
+  tệp này riêng. Khôi phục thay thế dữ liệu, không trộn hai phiên.
+
+QUYỀN RIÊNG TƯ
+
+Mô hình AI xử lý trên PC. Mặc định máy chủ chỉ nghe ở 127.0.0.1.
+Khi bật LAN, ChatAI mở cổng 18186 và giới hạn điện thoại trong mạng
+con IPv4 đã chọn. Không mở cổng ra Internet. Người cùng máy hoặc dùng chung
+hồ sơ trình duyệt có thể truy cập nội dung. Mô hình ở thư mục models.
+Hội thoại, bản thảo, trí nhớ và tài liệu lưu trong trình duyệt. Chat
+tạm thời không lưu hội thoại, không sử dụng trí nhớ hay hướng dẫn dự án.
+Xóa dữ liệu trình duyệt có thể mất lịch sử. Hãy giữ một bản sao riêng.
+
+Chỉ từ khóa xem trước được dùng cho tìm kiếm tự động, kể cả chat tạm.
+Từ khóa có thể trùng nguyên câu ngắn. Không nhập thông tin riêng tư
+vào truy vấn. Gõ thêm “không tra web” để giữ câu hỏi trên máy.
+Không gửi lịch sử, tệp, ảnh, bản thảo hay trí nhớ để tìm kiếm.
+Khi mở liên kết, trình duyệt sẽ truy cập trang bên ngoài.
+Tải mô hình cần Hugging Face. Thêm CUDA cần GitHub. Tra cứu thủ công cần Wikipedia.
+Whisper chạy trên PC. Khi bật loa, ChatAI gửi phần chữ cần đọc
+tới Microsoft. Nếu mất mạng, thử giọng Việt cục bộ. Phần chữ
+vẫn tuân theo tìm kiếm tự động và lệnh mở web. Nút micro nhập liệu cũ
+và nút đọc của chat chữ có thể dùng dịch vụ trình duyệt sau khi xác nhận.
+Có thể ngắt Internet sau khi tải đủ mô hình để chạy hoàn toàn ngoại tuyến.
+Bản web và bản PC lưu dữ liệu riêng biệt.
+
+NẾU KHÔNG MỞ ĐƯỢC
+
+• Kiểm tra đã giải nén tất cả tệp. Cần Windows x64 và bộ Microsoft
+  Visual C++ Redistributable x64 phù hợp. Nếu thiếu DLL, xem trang
+  https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist
+• ChatAI.exe chưa ký số. Không cần tắt bảo vệ của Windows.
+• Nếu tải gián đoạn, mở lại mô hình để tải tiếp phần còn thiếu.
+  Nếu lỗi mạng, dùng các đường dẫn ở cuối tệp để tải thủ công rồi
+  đặt vào models theo đúng tên. Các tệp mmproj có tên đích khác nhau.
+  ChatAI đối chiếu dung lượng và SHA-256 trước khi nạp.
+• Nếu khung chat báo mất kết nối, mở lại ChatAI.exe. Nếu cổng 18186
+  đã bận, tắt phiên ChatAI cũ. Chỉ dùng một thẻ để chỉnh sửa lịch sử.
+• Nếu thấy “Có thay đổi ở tab khác”, sao lưu trước khi tải lại.
+• Để gỡ một mô hình, tắt ứng dụng và di chuyển tệp tương ứng ra khỏi
+  thư mục models. Giữ bản sao nếu bạn muốn dùng lại ngoại tuyến.
+
+NGUỒN
+
+llama.cpp b13731 cho Windows x64, bản CPU và mô-đun Vulkan
+https://github.com/ggml-org/llama.cpp/releases/tag/b13731
+Giấy phép trong licenses/llama.cpp.txt và engine/LICENSE-LLVM-OpenMP.
+Giao diện dùng các thành phần liệt kê trong app/licenses.txt.
+Giấy phép Go, Inter và Qwen nằm trong thư mục licenses hoặc app.
+Các mô hình do nhóm Qwen phát triển và được Unsloth lượng tử hóa.
+Mã nguồn trình khởi động và kiểm thử nằm ở src. Dữ liệu mô hình
+không nằm trong tệp nén.
+
+TẢI MÔ HÌNH THỦ CÔNG
+
+Qwen3.5 9B • Thử nghiệm
+Lưu với tên Qwen3.5-9B-Q4_K_M.gguf
+https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf
+Lưu với tên mmproj-35-9B-F16.gguf
+https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/mmproj-F16.gguf
+
+Vision 8B
+Lưu với tên Qwen3-VL-8B-Instruct-Q4_K_M.gguf
+https://huggingface.co/unsloth/Qwen3-VL-8B-Instruct-GGUF/resolve/b93a7ee713758252c555be4210c00540df954dc2/Qwen3-VL-8B-Instruct-Q4_K_M.gguf
+Lưu với tên mmproj-pro-F16.gguf
+https://huggingface.co/unsloth/Qwen3-VL-8B-Instruct-GGUF/resolve/b93a7ee713758252c555be4210c00540df954dc2/mmproj-F16.gguf
+
+Vision 2B
+Lưu với tên Qwen3-VL-2B-Instruct-Q4_K_M.gguf
+https://huggingface.co/unsloth/Qwen3-VL-2B-Instruct-GGUF/resolve/8dcb98e52a1d1d02dce9249e5ab15bae8121c666/Qwen3-VL-2B-Instruct-Q4_K_M.gguf
+Lưu với tên mmproj-vision-F16.gguf
+https://huggingface.co/unsloth/Qwen3-VL-2B-Instruct-GGUF/resolve/8dcb98e52a1d1d02dce9249e5ab15bae8121c666/mmproj-F16.gguf
+
+Instruct 4B
+Lưu với tên Qwen3-4B-Instruct-2507-Q4_K_M.gguf
+https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/a06e946bb6b655725eafa393f4a9745d460374c9/Qwen3-4B-Instruct-2507-Q4_K_M.gguf
+
+Mini 0.6B
+Lưu với tên Qwen3-0.6B-Q4_K_M.gguf
+https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/50968a4468ef4233ed78cd7c3de230dd1d61a56b/Qwen3-0.6B-Q4_K_M.gguf

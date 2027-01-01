@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="./appearance.js"></script>
+<title>ChatAI · Chọn mô hình</title>
+<link rel="icon" href="chat-192.png?v=122"><link rel="stylesheet" href="start.css">
+<script src="check.js" defer></script>
+<script src="start.js" defer></script>
+<link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./lan.css"><script type="module" src="./connect.js"></script></head>
+<body class="launcher">
+<header><div class="brand">ChatAI <span>Windows 1.3.0</span></div>
+<div class="lan-actions"><button data-lan-open aria-label="Kết nối điện thoại (LAN)" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span>Kết nối điện thoại</span></button><button id="exit"><svg viewBox="0 0 24 24"><path d="M12 2v10M5.6 5.6a9 9 0 1 0 12.8 0"/></svg>Thoát ứng dụng</button></div></header>
+<main>
+<section>
+<h2 id="title">Chọn mô hình</h2>
+<p id="intro">Chỉ tải một lần cho mỗi mô hình từ Hugging Face.</p>
+<div role="group" aria-label="Mô hình" id="models"></div>
+<div id="pref"><span>Bộ xử lý</span><div class="switch"><button id="auto" aria-pressed="true">Tự động</button><button id="cpu" aria-pressed="false">Chỉ CPU</button></div></div>
+<p role="status" id="message">Đang kiểm tra các tệp trên máy…</p>
+<progress id="progress" max="1" hidden></progress>
+<button class="primary" id="go" disabled>Mở ChatAI</button>
+<div class="below"><button id="back" hidden>Dừng và đổi mô hình</button><button id="check-open" disabled aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h5l3-8 4 14 2-6h4"/></svg><span>Kiểm tra máy</span></button><button id="help">Hướng dẫn sử dụng</button></div>
+</section>
+</main>
+<div class="privacy"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Xử lý ngay trên máy của bạn</div>
+<dialog><h2>Dùng ChatAI trên máy</h2>
+<p>Chọn Vision để đính kèm ảnh. Mini phù hợp để thử nhanh. Nếu đã dùng bản 1.0, bạn có thể chép các tệp .gguf từ thư mục models cũ vào thư mục models mới trước khi mở.</p>
+<p>Chế độ tự động ưu tiên CUDA nếu đã thêm, sau đó thử Vulkan và cuối cùng dùng CPU. Sau khi tải đủ, bạn có thể trò chuyện ngoại tuyến. Khi cần thông tin mới, ChatAI tự gửi từ khóa hiển thị tới DuckDuckGo hoặc Google Tin tức. Thêm “không tra web” để giữ câu hỏi trên máy. Tra cứu Wikipedia vẫn do bạn chủ động chọn.</p>
+<p>Gặp lỗi khi nạp? Thử chọn Chỉ CPU hoặc cài <a rel="noopener" target="_blank" href="https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist">Microsoft Visual C++ x64</a>. Xem thêm trong HUONG-DAN.txt.</p>
+<form method="dialog"><button class="primary">Đã hiểu</button></form>
+</dialog>
+<dialog id="check" aria-labelledby="check-title" aria-describedby="check-note">
+  <div class="check-heading">
+    <div><div class="check-kicker">ChatAI · Kiểm tra máy</div><h2 id="check-title">Đo tốc độ trên máy này</h2></div>
+    <button id="check-close" aria-label="Đóng bảng kiểm tra" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </div>
+  <p id="check-note">Dùng một câu hỏi mẫu, tối đa 64 token. ChatAI thử GPU trước, sau đó dùng CPU nếu cần. Mỗi lần chỉ nạp một mô hình đã tải. Lượt đo không ghi vào lịch sử chat.</p>
+  <label for="check-plan">Mô hình cần đo</label>
+  <select id="check-plan">
+    <option value="both">Mini 0.6B → Vision 8B</option>
+    <option value="core">Mini → Instruct 4B → Vision 8B → Qwen3.5 9B</option>
+    <option value="mini">Chỉ Mini 0.6B</option>
+    <option value="pro">Chỉ Vision 8B</option>
+  </select>
+  <div id="check-availability"></div>
+  <div id="check-info" role="status" aria-live="polite"></div>
+  <div id="check-issue" role="alert" hidden></div>
+  <div id="check-results"></div>
+  <details><summary>Cách đọc kết quả</summary>
+    <p>Thời gian chuẩn bị tính cả xác minh tệp và nạp mô hình. Tốc độ sinh lấy từ bộ chạy. Tốc độ cả lượt chia số token đầu ra cho thời gian từ lúc gửi đến khi nhận trọn câu trả lời.</p>
+    <p>VRAM là bộ nhớ đang dùng trên cả card, gồm cả ứng dụng khác. ChatAI lấy mẫu khi vừa nạp và mỗi giây trong lúc trả lời. Giá trị cao nhất quan sát được có thể thấp hơn đỉnh thực tế. Chỉ hiện số đo khi đọc được từ NVIDIA.</p>
+    <p>Đây là một lượt đo văn bản, không đánh giá độ chính xác hay khả năng nhận ảnh. Báo cáo chỉ lưu trong phiên này. Tải báo cáo trước khi đo lại, mở mô hình hoặc thoát ứng dụng.</p>
+  </details>
+  <div class="check-actions">
+    <button id="check-save" hidden>Tải báo cáo JSON</button>
+    <button id="check-run" class="primary" disabled>Bắt đầu đo</button>
+  </div>
+</dialog>
+</body></html>

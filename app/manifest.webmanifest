@@ -1,0 +1,22 @@
+{
+  "name": "ChatAI · Trợ lý cá nhân",
+  "short_name": "ChatAI",
+  "start_url": "./chatai.html",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "vi",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "./chat-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./chat-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

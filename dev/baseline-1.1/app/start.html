@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChatAI · Chọn mô hình</title>
+<link rel="icon" href="cloud.webp"><link rel="stylesheet" href="start.css">
+<script src="start.js" defer></script>
+</head>
+<body>
+<header><div class="brand"><img src="cloud.webp" alt="">ChatAI <span>Windows 1.1</span></div>
+<button id="exit"><svg viewBox="0 0 24 24"><path d="M12 2v10M5.6 5.6a9 9 0 1 0 12.8 0"/></svg>Thoát ứng dụng</button></header>
+<main>
+<div class="sky">
+  <div class="intro"><h1>Chào bạn!</h1><p>Hôm nay mình cùng làm gì?</p></div>
+  <div class="art"><img src="cloud.webp" alt="Linh vật ChatAI"></div>
+  <svg class="hills" viewBox="0 0 500 235" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#a6caff" d="M0 92 Q70 83 193 142 T500 120 V235 H0Z"/>
+    <path fill="#84b2ff" d="M0 176 C160 154 315 212 500 46 V235 H0Z"/>
+    <path fill="#548ffc" d="M0 129 C140 106 274 232 500 148 V235 H0Z"/>
+    <path fill="#3679ef" d="M0 187 C168 239 310 135 500 174 V235 H0Z"/>
+  </svg>
+  <div class="privacy"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Xử lý ngay trên máy của bạn</div>
+</div>
+<section>
+<h2 id="title">Chọn mô hình</h2>
+<p id="intro">Chỉ tải một lần cho mỗi mô hình từ Hugging Face.</p>
+<div role="group" aria-label="Mô hình" id="models"></div>
+<div id="pref"><span>Bộ xử lý</span><div class="switch"><button id="auto" aria-pressed="true">Tự động</button><button id="cpu" aria-pressed="false">Chỉ CPU</button></div></div>
+<p role="status" id="message">Đang kiểm tra các tệp trên máy…</p>
+<progress id="progress" max="1" hidden></progress>
+<button class="primary" id="go" disabled>Mở ChatAI</button>
+<div class="below"><button id="back" hidden>Dừng và đổi mô hình</button><button id="help">Hướng dẫn sử dụng</button></div>
+</section>
+</main>
+<dialog><h2>Dùng ChatAI trên máy</h2>
+<p>Chọn Vision để đính kèm ảnh. Mini phù hợp để thử nhanh. Nếu đã dùng bản 1.0, bạn có thể chép các tệp .gguf từ thư mục models cũ vào thư mục models mới trước khi mở.</p>
+<p>Chế độ tự động thử GPU Vulkan trước rồi chuyển sang CPU nếu cần. Sau khi tải đủ, bạn có thể trò chuyện ngoại tuyến. Tính năng tra cứu cần Internet và chỉ gửi từ khóa sau khi bạn nhấn tìm.</p>
+<p>Gặp lỗi khi nạp? Thử chọn Chỉ CPU hoặc cài <a rel="noopener" target="_blank" href="https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist">Microsoft Visual C++ x64</a>. Xem thêm trong HUONG-DAN.txt.</p>
+<form method="dialog"><button class="primary">Đã hiểu</button></form>
+</dialog>
+</body></html>

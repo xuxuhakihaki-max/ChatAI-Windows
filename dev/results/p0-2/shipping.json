@@ -1,0 +1,62 @@
+{
+  "answer": {
+    "via": "Quy tắc phí vận chuyển",
+    "text": "```javascript\nfunction phiShip(tongDon) {\n  if (tongDon >= 300000) return 0;\n  return 30000;\n}\n\nconsole.assert(phiShip(299999) === 30000, \"Sai ở tổng đơn 299999\");\nconsole.assert(phiShip(300000) === 0, \"Sai ở tổng đơn 300000\");\nconsole.assert(phiShip(300001) === 0, \"Sai ở tổng đơn 300001\");\n```\n\nVới đơn từ 300.000 đồng trở lên, hàm trả về 0 đồng. Ba lệnh `console.assert` kiểm tra ngay dưới mốc, đúng mốc và ngay trên mốc cao nhất. Nếu cả ba đều đúng, chúng không in gì."
+  },
+  "result": {
+    "passed": true,
+    "checks": [
+      {
+        "input": 299999,
+        "expected": 30000,
+        "actual": 30000,
+        "type": "number",
+        "printed": false,
+        "passed": true
+      },
+      {
+        "input": 300000,
+        "expected": 0,
+        "actual": 0,
+        "type": "number",
+        "printed": false,
+        "passed": true
+      },
+      {
+        "input": 300001,
+        "expected": 0,
+        "actual": 0,
+        "type": "number",
+        "printed": false,
+        "passed": true
+      },
+      {
+        "input": 0,
+        "expected": 30000,
+        "actual": 30000,
+        "type": "number",
+        "printed": false,
+        "passed": true
+      },
+      {
+        "input": 123456,
+        "expected": 30000,
+        "actual": 30000,
+        "type": "number",
+        "printed": false,
+        "passed": true
+      },
+      {
+        "input": 920000,
+        "expected": 0,
+        "actual": 0,
+        "type": "number",
+        "printed": false,
+        "passed": true
+      }
+    ],
+    "assertions": 3,
+    "badAssertions": 0,
+    "reason": ""
+  }
+}

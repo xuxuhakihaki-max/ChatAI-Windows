@@ -1,0 +1,17 @@
+const {test}=require('node:test')
+const assert=require('node:assert/strict')
+const {chooseLocalModels,exportMeasurement}=require('../../../app/check.js')
+test('Four-model diagnostic plan reports missing local weights without altering old plans',()=>{
+ const models=['nova','pro','vision','four','mini'].map(id=>({id,Ready:id!=='four'}))
+ const core=chooseLocalModels(models,'core')
+ assert.deepEqual(core.present.map(m=>m.id),['mini','pro','nova'])
+ assert.deepEqual(core.missing.map(m=>m.id),['four'])
+ assert.deepEqual(chooseLocalModels(models,'both').present.map(m=>m.id),['mini','pro'])
+ assert.deepEqual(chooseLocalModels(models,'nova'),{present:[],missing:[]})
+})
+test('GPU export keeps device info, suppresses private fields for four rows',()=>{
+ const Rows=['mini','four','pro','nova'].map(ID=>({ID,Session:'hidden',Device:'GPU · CUDA0',Phase:'ok',Released:true,CompletionTokens:14,GenerationTPS:20,EndToEndTPS:7,Cards:[{Name:'RTX 3060',TotalMiB:12288,Serial:'hidden'}]}))
+ const json=exportMeasurement({Phase:'complete',Rows})
+ assert.ok(!json.includes('hidden'))
+ assert.ok(JSON.parse(json).Rows.every(r=>r.Device==='GPU · CUDA0'&&r.Cards[0].TotalMiB===12288))
+})

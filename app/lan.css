@@ -1,0 +1,110 @@
+/* PC controls on both the launcher and the chat toolbar. */
+.lan-actions{display:flex;gap:8px;align-items:center}
+.lan-actions [data-lan-open]{display:flex;align-items:center;gap:7px;font-size:14px;padding:9px 12px;border-radius:10px;color:var(--muted)}
+.lan-actions [data-lan-open]:hover{background:var(--wash);color:var(--ink)}
+[data-lan-open]{position:relative}
+.lan-active [data-lan-open]::after{content:"";position:absolute;right:4px;top:4px;width:8px;height:8px;background:#16a477;border:2px solid var(--base);border-radius:100%}
+.lan-dialog,.lan-dialog *,.lan-join *{box-sizing:border-box}
+dialog.lan-dialog{margin:auto;position:fixed;inset:0;padding:22px 24px;width:min(458px,calc(100vw - 28px));max-width:none;max-height:92dvh;height:fit-content;overflow-y:auto;border-radius:22px;box-shadow:0 18px 76px #0002;border:1px solid var(--line);background:var(--base);color:var(--ink);font:14px/1.48 Inter,'Segoe UI',sans-serif}
+dialog.lan-dialog::backdrop{background:#10111366;backdrop-filter:blur(2px)}
+.lan-dialog [hidden],.lan-join [hidden]{display:none!important}
+.lan-heading,.lan-row,.lan-copy,.lan-qr,.lan-guide{display:flex;gap:12px;align-items:center}
+.lan-heading{justify-content:space-between;margin:0 0 13px}
+.lan-heading h2{font-size:19px;font-weight:620;color:var(--ink);letter-spacing:-.55px;margin:0;padding:0}
+.lan-dialog button{color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border:none;font:inherit;background:transparent;padding:0}
+.lan-dialog button:disabled{opacity:.55;cursor:wait}
+.lan-dialog button.lan-close{background:var(--wash);width:33px;height:33px;border-radius:50%;font-size:22px;flex:none}
+.lan-close svg,.lan-symbol svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;width:18px;height:18px}
+.lan-row{padding:12px 0;border-top:1px solid var(--line);font-weight:520}
+.lan-row label{flex:1;cursor:pointer}
+.lan-row button[role=switch]{position:relative;display:block;width:40px;height:24px;border-radius:18px;background:#929399;flex:none}
+.lan-row [role=switch]::before{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;background:white;box-shadow:0 1px 5px #0002;border-radius:100%;transition:transform .14s}
+.lan-row button[aria-checked=true]{background:#138461}
+.lan-row [aria-checked=true]::before{transform:translateX(16px)}
+.lan-qr{margin:4px 0 16px;gap:20px}
+#lan-code{width:46%;height:auto;background:#fff;image-rendering:pixelated;border-radius:12px;border:1px solid #e8e8e8;flex:none}
+.lan-guide{flex-direction:column;align-items:flex-start;gap:8px;font-size:13px;color:var(--muted)}
+.lan-guide strong{color:var(--ink);font-size:16px;letter-spacing:-.3px}
+#lan-users{color:var(--text);font-size:12px}
+.lan-dialog input,.lan-dialog select{background:var(--wash);color:var(--ink);padding:11px;border:none;border-radius:10px;font:inherit;min-width:0;width:100%;height:40px}
+#lan-adapter{margin:4px 0 14px}
+.lan-copy{margin-bottom:16px;gap:8px}
+#lan-link{font:12px/1.42 ui-monospace,Consolas,monospace;flex:1;resize:none;min-width:0;overflow-wrap:anywhere;word-break:break-all;white-space:pre-wrap;border:1px solid var(--line);padding:9px 11px;border-radius:12px;color:var(--ink);background:var(--wash)}
+.lan-dialog .lan-row button[role=switch][aria-checked=true]{background:#138461}
+.phone-lan .vm-footer button.vm-from-file{padding:0 15px;font-size:14px}
+@media(max-width:370px){.phone-lan .vm-footer .vm-buttons{gap:6px}.phone-lan .vm-footer .vm-buttons .vm-record{padding:0 14px}.phone-lan .vm-footer button.vm-from-file{padding:0 10px}}
+.lan-dialog button#lan-copy,.lan-dialog button.lan-reload{background:var(--blue);color:var(--on-action);padding:10px 15px;border-radius:12px;font-size:13px;font-weight:550}
+#lan-digits{font:600 19px/1.2 Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:3px}
+.lan-instructions,.lan-safe,.lan-warning,.lan-message{font-size:13px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.lan-instructions{margin-top:-3px}
+.lan-dialog #lan-renew{margin:10px 0 15px;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.lan-warning{background:var(--wash);padding:12px;border-radius:12px;margin-bottom:12px;color:var(--text)}
+.lan-message:not(:empty){color:var(--red);margin-top:9px}
+.lan-phone-menu .lan-safe,.lan-phone-menu p{margin:12px 0}
+.lan-phone-menu button.lan-leave,.lan-phone-menu button.lan-reload{padding:12px;width:100%;min-height:46px;font-size:14px;border-radius:14px}
+.lan-phone-menu button.lan-leave{color:var(--red);margin-top:5px}
+@media(max-width:580px){.lan-actions [data-lan-open] span{display:none}.lan-actions{gap:1px}.lan-actions [data-lan-open]{padding:8px}dialog.lan-dialog{padding:17px}.lan-qr{gap:12px}}
+/* Phone pairing is a small, self-contained page. No external fonts or scripts. */
+@font-face{font-family:LanInter;src:url('/400Regular.woff');font-weight:400 550}
+@font-face{font-family:LanInter;src:url('/700Bold.woff');font-weight:551 900}
+.lan-join{--paper:#fff;--text:#191919;--faded:#626368;--tint:#f4f5f6;--border:#dedfe2;margin:0;color:var(--text);background:var(--paper);font:16px/1.55 LanInter,system-ui,sans-serif;min-height:100dvh;display:grid;place-items:center;padding:24px}
+.lan-join main{width:min(354px,100%);text-align:center;padding:14px 0}
+.lan-wordmark{font-weight:700;font-size:24px;letter-spacing:-1px;display:block}
+.lan-symbol{display:grid;place-items:center;width:64px;height:64px;background:var(--tint);border-radius:22px;margin:42px auto 16px}
+.lan-symbol svg{width:29px;height:29px}
+.lan-join h1{font-size:26px;letter-spacing:-.9px;line-height:1.2;margin:0 0 12px}
+.lan-join p{font-size:15px;color:var(--faded);margin:0 0 26px}
+.lan-join label{font-size:13px;text-align:left;display:block;margin:0 0 7px;font-weight:550}
+.lan-join input,.lan-join button{display:block;width:100%;border-radius:16px;height:54px;margin:0 0 13px;font:inherit;border:1px solid var(--border)}
+.lan-join input{text-align:center;background:var(--paper);color:inherit;font-size:24px;letter-spacing:9px;font-weight:600;font-variant-numeric:tabular-nums}
+.lan-join button{cursor:pointer;color:var(--paper);background:var(--text);font-weight:600;border:0}
+.lan-join #notice:not(:empty){color:#d34d40;margin:0 0 14px}
+.lan-join small{font-size:12px;color:var(--faded)}
+@media(prefers-color-scheme:dark){.lan-join{--paper:#202021;--text:#f6f6f7;--faded:#b5b5b9;--tint:#303033;--border:#4c4d52}}
+/* Keep controls reachable with the on-screen keyboard and cutouts. */
+.phone-lan #app,.phone-lan #app>.root{height:var(--phone-height,100dvh);max-height:100dvh}
+.phone-lan .composerbar .icon.audio,.phone-lan .composerbar .icon.voice-enter,.phone-lan .composerbar .send{min-width:42px;height:42px;width:42px;flex:none}
+.phone-lan textarea[aria-label="Nhắn ChatAI"]{font-size:16px;line-height:1.45}
+.phone-lan .composerbar{padding-bottom:env(safe-area-inset-bottom,0)}
+.phone-lan .voice-window .vm-head{padding-top:env(safe-area-inset-top,0)}
+.phone-lan .vm-footer .vm-record{padding:0 23px;min-height:54px}
+.phone-lan main>header{padding-top:env(safe-area-inset-top,0)}
+.phone-lan .phone-audio[aria-pressed=false]{color:var(--muted)}
+@media(max-width:590px){
+ .phone-lan main>header{padding-inline:8px;gap:2px;height:56px}
+ .phone-lan main>header .icon{width:36px;min-width:34px;height:38px}
+ .phone-lan main>header .modelBtn{min-width:0;max-width:40vw;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-inline:5px}
+ .phone-lan .composerbar{gap:1px;align-items:center}
+ .phone-lan .composerbar .pc-wiki{display:none}
+ .phone-lan .composerbar .pc-review span{display:none}
+ .phone-lan .composerbar .pc-review{min-width:36px;width:36px;justify-content:center;padding:0}
+ .phone-lan .composerbar .modeBtn.pc-review svg{display:block!important}
+ .phone-lan .composerbar .modeBtn{padding-inline:5px;max-width:104px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:370px){
+ .phone-lan .composerbar .icon.audio,.phone-lan .composerbar .icon.voice-enter,.phone-lan .composerbar .send{min-width:38px;width:38px;height:40px}
+ .phone-lan .composerbar .modeBtn{max-width:80px}
+ .phone-lan .composerbar .pc-review{min-width:31px;width:31px}
+ .phone-lan main>header .icon{width:32px;min-width:32px}
+}
+
+.lan-dialog .lan-mic-tip{font-size:13px;line-height:1.52;margin:0 0 13px;color:var(--text)}
+.lan-trust{font-size:13px;line-height:1.5;margin:0 0 14px;color:var(--muted)}
+.lan-trust summary{cursor:pointer;color:var(--ink);font-weight:550}
+.lan-trust p{margin:8px 0}.lan-trust a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.lan-trust small{display:block;margin:10px 0 3px}
+.lan-trust code{display:block;overflow-wrap:anywhere;font:12px/1.4 ui-monospace,monospace;user-select:all}
+.phone-lan .composerbar .audio.live{background:var(--wash);color:var(--red)}
+.phone-lan .voice-window .vm-upload-option{font-size:13px;background:none;min-height:32px;color:var(--muted);text-decoration:underline}
+
+/* Keep the safety notice visible alongside the QR at common laptop heights. */
+@media (min-width:581px) and (max-height:880px){
+ dialog.lan-dialog:has(#lan-code){padding:16px 22px;width:476px;max-height:95dvh}
+ .lan-dialog .lan-heading{margin-bottom:9px}
+ .lan-dialog .lan-row{padding:9px 0}
+ .lan-dialog .lan-qr{margin:4px 0 11px}
+ .lan-dialog #lan-code{width:175px}
+ .lan-dialog .lan-mic-tip,.lan-dialog .lan-copy,.lan-dialog .lan-trust{margin-bottom:10px}
+ .lan-dialog #lan-renew{margin:7px 0 10px}
+ .lan-dialog .lan-warning{padding:10px 12px;margin-bottom:9px}
+}
